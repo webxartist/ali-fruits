@@ -1,0 +1,3 @@
+import { NextResponse } from 'next/server';
+import { makeSession,cookieName,cookieAge } from '@/lib/auth';
+export async function POST(req){try{const {username,password}=await req.json();if(!process.env.ADMIN_USERNAME||!process.env.ADMIN_PASSWORD)return NextResponse.json({error:'Set admin credentials in environment variables.'},{status:503});if(username!==process.env.ADMIN_USERNAME||password!==process.env.ADMIN_PASSWORD)return NextResponse.json({error:'Incorrect login details.'},{status:401});const res=NextResponse.json({ok:true});res.cookies.set(cookieName,makeSession(),{httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'lax',path:'/',maxAge:cookieAge});return res;}catch{return NextResponse.json({error:'Login failed.'},{status:500});}}

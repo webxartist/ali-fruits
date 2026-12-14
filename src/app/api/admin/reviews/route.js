@@ -1,0 +1,3 @@
+import {NextResponse} from 'next/server';import db from '@/lib/db';import Review from '@/models/Review';import {requireAdmin} from '@/lib/auth';
+export async function GET(){try{await requireAdmin();await db();return NextResponse.json({items:await Review.find({}).sort({createdAt:-1}).lean()});}catch(e){return NextResponse.json({error:e.message},{status:e.status||500});}}
+export async function PATCH(req){try{await requireAdmin();await db();const {id,approved}=await req.json();const item=await Review.findByIdAndUpdate(id,{approved:!!approved},{new:true});if(!item)return NextResponse.json({error:'Review not found.'},{status:404});return NextResponse.json({item});}catch(e){return NextResponse.json({error:e.message},{status:e.status||500});}}

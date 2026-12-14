@@ -1,0 +1,4 @@
+import {NextResponse} from 'next/server';
+import db from '@/lib/db';
+import Enquiry from '@/models/Enquiry';
+export async function POST(req){try{await db();const d=await req.json();const name=String(d.name||'').trim().slice(0,80),phone=String(d.phone||'').replace(/[^\d+]/g,'').slice(0,16),email=String(d.email||'').trim().slice(0,160),subject=String(d.subject||'General enquiry').trim().slice(0,120),message=String(d.message||'').trim().slice(0,2000);if(name.length<2||phone.replace(/\D/g,'').length<10||message.length<10)return NextResponse.json({error:'Please enter your name, a valid mobile number and a message of at least 10 characters.'},{status:400});const item=await Enquiry.create({name,phone,email,subject,message});return NextResponse.json({message:'Thanks! Your enquiry has been sent. Our team will contact you soon.',id:item._id},{status:201});}catch(e){return NextResponse.json({error:'Unable to submit your enquiry right now.'},{status:400});}}

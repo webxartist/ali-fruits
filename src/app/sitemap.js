@@ -1,0 +1,1 @@
+export default function sitemap(){const base=process.env.NEXT_PUBLIC_SITE_URL||'https://alifruits.example';return ['','/shop','/about','/contact','/faq','/track-order','/delivery-policy','/terms','/privacy'].map(path=>({url:`${base}${path}`,lastModified:new Date(),changeFrequency:'weekly',priority:path===''?1:.7}));}

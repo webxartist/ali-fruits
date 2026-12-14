@@ -1,0 +1,1 @@
+export default function robots(){const base=process.env.NEXT_PUBLIC_SITE_URL||'https://alifruits.example';return {rules:[{userAgent:'*',allow:'/',disallow:['/admin/','/api/','/cart/','/checkout/']}],sitemap:`${base}/sitemap.xml`};}
